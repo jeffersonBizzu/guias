@@ -3,90 +3,82 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- MODELO dos materiais do direct. Copie a pasta _modelo para /<palavra>/ (ex.: /voz/), troque os [colchetes] e apague os blocos que não usar.
-     Blocos disponíveis: capa · texto com passos (.passos) · cartões (.cargos/.cargo) · faixa petróleo com linha de código (.linha-pedido) · regras (.passos.regras) · caixa laranja (.comece) · fecho.
-     Regras: sem formulário, sem script, sem coleta de dado, sem rosto. Laranja como texto só em fundo escuro. Texto vem da nota da Nina, sem mudar palavra. -->
-<title>[Título do material] · Bizzu</title>
-<meta name="description" content="[Uma frase do que a pessoa leva.]">
-<meta name="theme-color" content="#1F2328">
+<!-- MODELO dos guias do direct, no formato passo a passo (17/12). Copie para /<palavra>/ (ex.: /voz/), troque os [colchetes] e ajuste data-guia.
+     Contrato com o guia.js (Alan): body[data-guia], [data-passo], [data-feito], [data-copiar="#id"], [data-feitos]/[data-total], [data-so-js]. Botões nascem com hidden.
+     Regras: sem formulário, sem coleta de dado, sem rosto. O progresso fica só no navegador de quem lê. Texto vem da nota da Nina, sem mudar palavra. -->
+<title>[Título] · Guia Bizzu</title>
+<meta name="description" content="[Uma frase.]">
+<meta name="theme-color" content="#15181C">
+<meta name="color-scheme" content="dark">
 <meta name="robots" content="noindex">
-<meta property="og:type" content="article">
-<meta property="og:title" content="[Título do material]">
-<meta property="og:description" content="[Uma frase do que a pessoa leva.]">
+<meta property="og:title" content="[Título]">
 <meta property="og:image" content="img/og.jpg">
 <link rel="preload" href="../fontes/InterTight.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="../estilo.css">
+<link rel="stylesheet" href="../guia.css">
 </head>
-<body>
+<body data-guia="[palavra]">
+<div class="col">
 
-<header class="bloco escuro capa">
-  <div>
-    <span class="selo">Guia · Comenta [PALAVRA]</span>
-    <h1>[Título com] <em>[destaque]</em></h1>
-    <p class="lead" style="margin-top:1.25rem">[Subtítulo da capa.]</p>
-    <p class="autor">por Jefferson Bizzu · @bizzu.oficial</p>
-    <a class="desce" href="#p1">Começar a ler ↓</a>
-    <figure><img src="img/capa.webp" width="1200" height="900" alt="[Descreva a imagem.]"></figure>
+<aside class="destaque" aria-label="[Rótulo]">
+  <span class="selo">[Etiqueta]</span>
+  <h2>[Título do cartão], <span class="laranja">[parte em laranja]</span></h2>
+  <p>[Frase curta.]</p>
+  <a class="botao" href="https://www.instagram.com/bizzu.oficial/" rel="noopener">[Botão]</a>
+</aside>
+
+<header class="abertura">
+  <div class="etiqueta"><i aria-hidden="true">⚡</i> Guia exclusivo</div>
+  <h1><span class="laranja">[Parte em laranja]</span> [resto do título]</h1>
+  <p>[Parágrafo 1.]</p>
+  <p>[Parágrafo 2.]</p>
+  <div class="atalhos">
+    <a class="ir" href="#passos"><span class="ic" aria-hidden="true">⚡</span><span><b>Ir direto pro passo a passo</b><small>[Do quê ao quê]</small></span><span class="seta" aria-hidden="true">↓</span></a>
+    <a class="botao pdf" href="guia-[palavra].pdf" download>Baixar PDF</a>
+  </div>
+  <div class="numeros">
+    <div><b>[N coisa]</b><span>[legenda]</span></div>
+    <div><b>[N coisa]</b><span>[legenda]</span></div>
+    <div><b>[N coisa]</b><span>[legenda]</span></div>
   </div>
 </header>
 
 <main>
-
-<section class="bloco" id="p1" aria-labelledby="t-p1">
-  <div>
-    <h2 id="t-p1">[Título da parte]</h2>
-    <p class="lead">[Parágrafo de abertura, com <mark>um destaque</mark> no máximo.]</p>
-    <ol class="passos">
-      <li><h3>[Passo]</h3><p>[Explicação curta.]</p></li>
-      <li><h3>[Passo]</h3><p>[Explicação curta.]</p></li>
-    </ol>
+<section class="trilha" id="passos" aria-labelledby="t-passos">
+  <h2 class="secao" id="t-passos">[Título da trilha, em N passos]</h2>
+  <p>[Frase que explica a ordem.]</p>
+  <div class="progresso" data-so-js hidden aria-live="polite"><div class="caixa"><b>Seu progresso: <span data-feitos>0</span> de <span data-total>N</span> passos</b><small>Vai marcando conforme faz. Fica salvo neste navegador se você fechar a página.</small></div></div>
+  <div class="passos">
+<details class="passo" id="passo-1" data-passo="1" open>
+<summary><span class="num"><span>1</span></span><h3>[Título do passo]</h3></summary>
+<div class="corpo">
+<p>[Texto. Use <code>código</code> para nome de arquivo.]</p>
+<ol class="itens"><li><span><strong>[Item]:</strong> [explicação]</span></li></ol>
+<p class="nota">[Observação curta.]</p>
+<div class="cola"><div class="cab"><span>Copia e cola · [nome]</span><button class="copiar" type="button" data-copiar="#c1" hidden>Copiar</button></div><pre id="c1">[texto a copiar]</pre></div>
+<button class="marcar" type="button" data-feito hidden aria-pressed="false">Marcar como feito</button>
+</div>
+</details>
   </div>
 </section>
 
-<section class="bloco" style="padding-top:0" aria-labelledby="t-p2">
-  <div>
-    <h2 id="t-p2">[Título dos cartões]</h2>
-    <div class="cargos">
-      <article class="cargo"><div class="topo"><span class="ic" aria-hidden="true">[emoji]</span><h3>[Nome]</h3></div><p>[O que é.]</p><span class="nao"><b>[Rótulo]</b>[Ponto de atenção.]</span></article>
-    </div>
+<section class="prompts" id="prompts" aria-labelledby="t-prompts">
+  <h2 class="secao" id="t-prompts">Prompts</h2>
+  <div class="lista">
+<article class="prompt"><h3>[Nome do prompt]</h3><div class="cola"><div class="cab"><span>Prompt 1</span><button class="copiar" type="button" data-copiar="#p1" hidden>Copiar</button></div><pre id="p1">[prompt]</pre></div></article>
   </div>
 </section>
-
-<section class="bloco petroleo" aria-labelledby="t-p3">
-  <div>
-    <h2 id="t-p3">[Parte em destaque]</h2>
-    <ol class="passos">
-      <li><h3>[Passo]</h3><p>[Explicação.]</p></li>
-    </ol>
-    <div class="linha-pedido">[exemplo <span>|</span> em <span>|</span> código]</div>
-    <p class="dica" style="color:var(--graf)">Dica: [uma frase.]</p>
-  </div>
-</section>
-
-<section class="bloco" aria-labelledby="t-p4">
-  <div>
-    <h2 id="t-p4">[Lista de regras]</h2>
-    <ol class="passos regras">
-      <li><p>[Regra.]</p></li>
-    </ol>
-    <div class="comece">
-      <h3>Para começar hoje</h3>
-      <p>[Uma ação que dá para fazer hoje.]</p>
-    </div>
-  </div>
-</section>
-
-<section class="bloco escuro" aria-labelledby="t-fecho">
-  <div>
-    <h2 id="t-fecho">[Frase de fecho.]</h2>
-    <p class="lead">[Convite.]</p>
-    <a class="botao" href="https://www.instagram.com/bizzu.oficial/" rel="noopener">Seguir @bizzu.oficial →</a>
-  </div>
-</section>
-
 </main>
 
-<footer class="rodape">Bizzu Agentic Enterprise · <a href="https://www.instagram.com/bizzu.oficial/" rel="noopener">@bizzu.oficial</a></footer>
+<footer class="rodape"><p>Feito por Jefferson Bizzu · <a href="https://www.instagram.com/bizzu.oficial/" rel="noopener">@bizzu.oficial</a>.</p></footer>
+</div>
 
+<details class="outros">
+  <summary>Material errado? ⇅</summary>
+  <div class="painel"><b>Guias da Bizzu</b><ul>
+    <li><span>TIME · Monte o seu time de IA</span><em>guia</em></li>
+    <li class="atual"><span>[ESTE]</span><em>este</em></li>
+  </ul></div>
+</details>
+<script src="../guia.js"></script>
 </body>
 </html>

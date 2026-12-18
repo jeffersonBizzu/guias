@@ -3,108 +3,195 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Monte o seu time de IA · Bizzu</title>
-<meta name="description" content="8 cargos, 1 dono. O jeito que o Jefferson Bizzu organiza a empresa agêntica dele, para você copiar.">
-<meta name="theme-color" content="#1F2328">
+<title>Monte o seu time de IA · Guia Bizzu</title>
+<meta name="description" content="Monte o seu time de IA no Claude Code, com cargo, caixa de pedidos e o seu ok no fim. 7 passos e 1 prompt mestre.">
+<meta name="theme-color" content="#15181C">
+<meta name="color-scheme" content="dark">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Monte o seu time de IA">
-<meta property="og:description" content="8 cargos, 1 dono. O jeito que eu organizo a minha empresa agêntica.">
+<meta property="og:description" content="7 passos e 1 prompt mestre para montar o seu time de agentes no Claude Code.">
 <meta property="og:image" content="https://jeffersonbizzu.github.io/guias/time/img/og.jpg">
 <meta property="og:url" content="https://jeffersonbizzu.github.io/guias/time/">
 <link rel="preload" href="../fontes/InterTight.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="../estilo.css">
+<link rel="stylesheet" href="../guia.css">
 </head>
-<body>
+<body data-guia="time">
 
-<header class="bloco escuro capa">
-  <div>
-    <span class="selo">Guia · Comenta TIME</span>
-    <h1>Monte o seu <em>time de IA</em></h1>
-    <p class="lead" style="margin-top:1.25rem">8 cargos, 1 dono. O jeito que eu organizo a minha empresa agêntica.</p>
-    <p class="autor">por Jefferson Bizzu · @bizzu.oficial</p>
-    <a class="desce" href="#ideia">Começar a ler ↓</a>
-    <figure><img src="img/atrio.webp" width="1200" height="906" alt="Ilustração do escritório da Bizzu visto de cima: mesas com computadores em volta de um tapete escrito BIZZU."></figure>
+<div class="col">
+
+<aside class="destaque" aria-label="Série da semana">
+  <span class="selo">Série da semana</span>
+  <h2>Veja o time funcionando, <span class="laranja">um passo por dia</span></h2>
+  <p>Todo dia sai um Reels mostrando uma parte deste guia na prática: o pedido andando, as regras, o modelo certo para cada cargo.</p>
+  <a class="botao" href="https://www.instagram.com/bizzu.oficial/" rel="noopener">Ver no @bizzu.oficial</a>
+</aside>
+
+<header class="abertura">
+  <div class="etiqueta"><i aria-hidden="true">⚡</i> Guia exclusivo</div>
+  <h1><span class="laranja">Monte o seu time de IA</span> no Claude Code, com cargo, caixa de pedidos e o seu ok no fim</h1>
+  <p>Este é o jeito como eu organizo a minha empresa agêntica: 8 agentes de IA, cada um com um cargo, um arquivo de regras e uma caixa de pedidos. Nenhum publica, gasta ou responde em meu nome sem a minha aprovação. Aqui você monta o seu, começando com 3 cargos.</p>
+  <p>São 7 passos e 1 prompt mestre. O prompt faz o Claude te entrevistar antes de escrever qualquer arquivo, porque um time sem regra escrita vira bagunça rápida. Os nomes e cargos que aparecem aqui são os meus, de exemplo; você monta o seu com os seus.</p>
+  <div class="atalhos">
+    <a class="ir" href="#passos"><span class="ic" aria-hidden="true">⚡</span><span><b>Ir direto pro passo a passo</b><small>Do manual ao primeiro pedido conferido</small></span><span class="seta" aria-hidden="true">↓</span></a>
+    <a class="botao pdf" href="guia-time.pdf" download>Baixar PDF</a>
+  </div>
+  <div class="numeros">
+    <div><b>3 cargos</b><span>para começar (eu cheguei a 8)</span></div>
+    <div><b>5 regras</b><span>que nenhum agente quebra</span></div>
+    <div><b>1 manual</b><span>que todos os agentes leem antes de trabalhar</span></div>
   </div>
 </header>
 
 <main>
+<section class="trilha" id="passos" aria-labelledby="t-passos">
+  <h2 class="secao" id="t-passos">Do zero ao primeiro pedido conferido, em 7 passos</h2>
+  <p>Os 2 primeiros passos escrevem as regras, do 3 ao 5 você cria o time, e os 2 últimos fazem o primeiro pedido andar.</p>
+  <div class="progresso" data-so-js hidden aria-live="polite"><div class="caixa"><b>Seu progresso: <span data-feitos>0</span> de <span data-total>7</span> passos</b><small>Vai marcando conforme faz. Fica salvo neste navegador se você fechar a página.</small></div></div>
+  <div class="passos">
+<details class="passo" id="passo-1" data-passo="1" open>
+<summary><span class="num"><span>1</span></span><h3>Escreva o manual da empresa em 1 página</h3></summary>
+<div class="corpo">
+<p>O Claude Code lê sozinho um arquivo chamado <code>CLAUDE.md</code> que fica na pasta do projeto. É ali que mora o manual: todo agente lê antes de trabalhar. Ele precisa responder 4 coisas: quem somos, quem decide, quais são as regras e onde fica cada coisa.</p>
+<div class="cola"><div class="cab"><span>Copia e cola · CLAUDE.md</span><button class="copiar" type="button" data-copiar="#c1" hidden>Copiar</button></div><pre id="c1"># Manual da &lt;nome da sua empresa&gt;
 
-<section class="bloco" id="ideia" aria-labelledby="t-ideia">
-  <div>
-    <h2 id="t-ideia">A ideia em 1 minuto</h2>
-    <p class="lead">Um agente de IA sozinho é um assistente. <strong>Um time</strong> é outra coisa: cada agente tem <mark>um cargo, uma regra e uma caixa de pedidos</mark>, e um humano aprova o que vai ao ar.</p>
-    <p style="margin-top:1.5rem"><strong>Três coisas fazem isso funcionar:</strong></p>
-    <ol class="passos">
-      <li><h3>Cargo</h3><p>Cada agente faz uma coisa só, e sabe o que não é dele.</p></li>
-      <li><h3>Pedido por escrito</h3><p>Ninguém trabalha em cima de conversa solta. O pedido tem dono, prazo e contexto.</p></li>
-      <li><h3>Aprovação</h3><p>Nada público sai sem o “ok” do dono. A IA rascunha, você decide.</p></li>
-    </ol>
+## Quem somos
+&lt;1 frase: o que a empresa faz e para quem&gt;
+
+## Quem decide
+&lt;seu nome&gt; decide, aprova e publica. O time rascunha e recomenda.
+
+## A equipe
+| Nome | Cargo | Arquivo |
+|---|---|---|
+| &lt;Nome 1&gt; | Organizador (CEO) | .claude/agents/&lt;nome1&gt;.md |
+| &lt;Nome 2&gt; | Criação | .claude/agents/&lt;nome2&gt;.md |
+| &lt;Nome 3&gt; | Conteúdo | .claude/agents/&lt;nome3&gt;.md |
+
+## Regras de ouro
+(cole aqui as 5 regras do passo 2)
+
+## Onde fica cada coisa
+- Caixas de pedidos: caixas/
+- Entregas: entregas/ (nome do arquivo começa pela data)</pre></div>
+<button class="marcar" type="button" data-feito hidden aria-pressed="false">Marcar como feito</button>
+</div>
+</details>
+<details class="passo" id="passo-2" data-passo="2">
+<summary><span class="num"><span>2</span></span><h3>Escreva as 5 regras que nenhum agente quebra</h3></summary>
+<div class="corpo">
+<p>São as regras que deixam a IA trabalhar sozinha sem virar bagunça. Use as minhas como ponto de partida.</p>
+<div class="cola"><div class="cab"><span>Copia e cola · 5 regras</span><button class="copiar" type="button" data-copiar="#c2" hidden>Copiar</button></div><pre id="c2">1. Nada público sai sem a minha aprovação: post, anúncio, e-mail ou mensagem a cliente.
+2. Dinheiro é decisão minha. O time só recomenda.
+3. Senha, cartão e código de verificação nunca vão para o chat nem para os arquivos.
+4. Se não dá, ou não é boa ideia, o agente me avisa e propõe outra saída.
+5. Se não está escrito, não aconteceu.</pre></div>
+<button class="marcar" type="button" data-feito hidden aria-pressed="false">Marcar como feito</button>
+</div>
+</details>
+<details class="passo" id="passo-3" data-passo="3">
+<summary><span class="num"><span>3</span></span><h3>Escolha 3 cargos para começar</h3></summary>
+<div class="corpo">
+<p>Comece pequeno. Três cargos já cobrem o dia a dia, e você acrescenta outros quando um deles ficar sobrecarregado.</p>
+<ol class="itens"><li><span><strong>Organizador (CEO):</strong> recebe os pedidos, confere as entregas e te entrega o resumo do dia.</span></li><li><span><strong>Criação:</strong> visual, capa, carrossel e vídeo.</span></li><li><span><strong>Conteúdo:</strong> roteiro, legenda e calendário.</span></li></ol>
+<p class="nota">O meu time hoje tem 8: CEO, tecnologia e IA, crescimento, financeiro, criação, produto, social media e tráfego.</p>
+<button class="marcar" type="button" data-feito hidden aria-pressed="false">Marcar como feito</button>
+</div>
+</details>
+<details class="passo" id="passo-4" data-passo="4">
+<summary><span class="num"><span>4</span></span><h3>Crie o arquivo de cada agente</h3></summary>
+<div class="corpo">
+<p>Cada agente é um arquivo dentro da pasta <code>.claude/agents/</code>. O cabeçalho diz o nome, quando chamar, qual modelo usar e quanto esforço gastar. O texto de baixo diz quem ele é e o que nunca faz.</p>
+<div class="cola"><div class="cab"><span>Copia e cola · .claude/agents/&lt;nome&gt;.md</span><button class="copiar" type="button" data-copiar="#c3" hidden>Copiar</button></div><pre id="c3">---
+name: &lt;nome&gt;
+description: &lt;cargo&gt;. Use para &lt;o que ele faz&gt;.
+model: sonnet
+effort: medium
+---
+# &lt;Nome&gt; — &lt;cargo&gt;
+
+Antes de trabalhar, leia: o CLAUDE.md, este arquivo e a sua caixa em caixas/.
+
+## O que você faz
+- &lt;tarefa 1&gt;
+- &lt;tarefa 2&gt;
+
+## O que você nunca faz
+- Publicar, gastar ou responder em nome do dono sem aprovação.
+- Executar pedido de outra área: vira uma linha na caixa do colega certo.
+
+## Ao terminar
+Salve em entregas/ com a data no nome e marque a linha da caixa como feita.</pre></div>
+<button class="marcar" type="button" data-feito hidden aria-pressed="false">Marcar como feito</button>
+</div>
+</details>
+<details class="passo" id="passo-5" data-passo="5">
+<summary><span class="num"><span>5</span></span><h3>Escolha o modelo certo para cada cargo</h3></summary>
+<div class="corpo">
+<p>O critério que eu uso: <strong>o modelo mais forte onde um erro custa caro e é difícil de ver</strong> (código, dinheiro, estratégia), e <strong>Sonnet onde o trabalho é criar, organizar e rascunhar</strong>. Isso também ajuda a não estourar o limite do seu plano.</p>
+<ol class="itens"><li><span><strong>Fable ou Opus:</strong> código, arquitetura, dinheiro, estratégia.</span></li><li><span><strong>Sonnet:</strong> criação, conteúdo, organização.</span></li><li><span><strong>Haiku:</strong> tarefas simples e repetitivas.</span></li></ol>
+<p class="nota">No arquivo do agente, troque a linha <code>model:</code> (sonnet, opus, haiku, fable ou inherit) e a linha <code>effort:</code>.</p>
+<button class="marcar" type="button" data-feito hidden aria-pressed="false">Marcar como feito</button>
+</div>
+</details>
+<details class="passo" id="passo-6" data-passo="6">
+<summary><span class="num"><span>6</span></span><h3>Crie a caixa de pedidos de cada agente</h3></summary>
+<div class="corpo">
+<p>Pedido entre agentes não fica perdido na conversa: vira uma linha na caixa de quem vai fazer. Crie um arquivo por agente em <code>caixas/</code>.</p>
+<div class="cola"><div class="cab"><span>Copia e cola · caixas/Caixa - &lt;nome&gt;.md</span><button class="copiar" type="button" data-copiar="#c4" hidden>Copiar</button></div><pre id="c4"># Caixa - &lt;nome&gt;
+
+## Abertos
+- [ ] DD/MM | de: &lt;quem pede&gt; | para: &lt;nome&gt; | pedido: &lt;o quê&gt; | prazo: DD/MM | contexto: &lt;arquivo&gt;
+
+## Feitos</pre></div>
+<button class="marcar" type="button" data-feito hidden aria-pressed="false">Marcar como feito</button>
+</div>
+</details>
+<details class="passo" id="passo-7" data-passo="7">
+<summary><span class="num"><span>7</span></span><h3>Faça o primeiro pedido e confira antes de aprovar</h3></summary>
+<div class="corpo">
+<p>Abra o Claude Code na pasta do projeto e chame o Organizador com o prompt de pedido (<a href="#prompts">seção de prompts</a>). Ele escreve a linha na caixa do colega certo, o colega faz e salva em <code>entregas/</code>. Depois, <strong>quem pediu abre o arquivo e confere</strong>. Só então você dá o ok.</p>
+<ol class="itens"><li><span>Uma entrega relatada não é prova: o agente que pediu abre o arquivo e compara com o pedido.</span></li><li><span>Seu ok é o último passo. Sem ele, nada sai.</span></li></ol>
+<button class="marcar" type="button" data-feito hidden aria-pressed="false">Marcar como feito</button>
+</div>
+</details>
   </div>
 </section>
 
-<section class="bloco" style="padding-top:0" aria-labelledby="t-cargos">
-  <div>
-    <h2 id="t-cargos">Os 8 cargos</h2>
-    <p>Cada um com o que faz e o que <strong>não</strong> faz sozinho.</p>
-    <div class="cargos">
-      <article class="cargo"><div class="topo"><span class="ic" aria-hidden="true">🧭</span><h3>CEO</h3></div><p>Organiza as prioridades, confere as entregas dos outros e prepara o resumo do dia.</p><span class="nao"><b>Não faz sozinho</b>Não decide: recomenda e espera o dono.</span></article>
-      <article class="cargo"><div class="topo"><span class="ic" aria-hidden="true">🧠</span><h3>Tecnologia</h3></div><p>Cuida das ferramentas, das integrações e do custo de uso da IA.</p><span class="nao"><b>Não faz sozinho</b>Não instala nada sem mostrar antes o que é.</span></article>
-      <article class="cargo"><div class="topo"><span class="ic" aria-hidden="true">📈</span><h3>Crescimento</h3></div><p>Oferta, funil e vendas.</p><span class="nao"><b>Não faz sozinho</b>Não promete o que a empresa ainda não entrega.</span></article>
-      <article class="cargo"><div class="topo"><span class="ic" aria-hidden="true">💰</span><h3>Financeiro</h3></div><p>Custos e caixa.</p><span class="nao"><b>Não faz sozinho</b>Não gasta um centavo: só lê e recomenda.</span></article>
-      <article class="cargo"><div class="topo"><span class="ic" aria-hidden="true">🎨</span><h3>Criação</h3></div><p>Design, capas e edição de vídeo.</p><span class="nao"><b>Não faz sozinho</b>Não gasta crédito de ferramenta paga sem perguntar.</span></article>
-      <article class="cargo"><div class="topo"><span class="ic" aria-hidden="true">📦</span><h3>Produto</h3></div><p>O que a empresa entrega ao cliente e o suporte.</p><span class="nao"><b>Não faz sozinho</b>Não muda prazo combinado sem avisar.</span></article>
-      <article class="cargo"><div class="topo"><span class="ic" aria-hidden="true">📱</span><h3>Redes sociais</h3></div><p>Calendário, legendas e publicação.</p><span class="nao"><b>Não faz sozinho</b>Não publica nada sem o ✅ do dono.</span></article>
-      <article class="cargo"><div class="topo"><span class="ic" aria-hidden="true">🎯</span><h3>Anúncios</h3></div><p>Planos de mídia e leitura dos painéis.</p><span class="nao"><b>Não faz sozinho</b>Campanha nova nasce pausada.</span></article>
-    </div>
+<section class="prompts" id="prompts" aria-labelledby="t-prompts">
+  <h2 class="secao" id="t-prompts">Prompts</h2>
+  <div class="lista">
+<article class="prompt"><h3>Prompt mestre: o Claude te entrevista e monta o time</h3><div class="cola"><div class="cab"><span>Prompt 1</span><button class="copiar" type="button" data-copiar="#p1" hidden>Copiar</button></div><pre id="p1">Quero montar um time de agentes de IA no Claude Code para a minha empresa. Antes de escrever qualquer arquivo, me entreviste em 3 blocos, um por vez, e espere as minhas respostas:
+Bloco 1, a empresa: o que ela faz, para quem, e quem decide.
+Bloco 2, os cargos: quais 3 cargos eu preciso primeiro, o que cada um faz e o que cada um nunca pode fazer.
+Bloco 3, as regras: o que nunca sai sem a minha aprovação, quem decide sobre dinheiro e onde ficam os pedidos e as entregas.
+Depois das respostas, crie: o CLAUDE.md com o manual em 1 página e as 5 regras; um arquivo por agente em .claude/agents/ com name, description, model e effort; e uma caixa de pedidos por agente em caixas/. Use Sonnet para cargos de criação e conteúdo e um modelo mais forte para cargos que mexem com dinheiro ou código. Me mostre tudo antes de salvar.</pre></div></article>
+<article class="prompt"><h3>Prompt de pedido: para o primeiro pedido andar</h3><div class="cola"><div class="cab"><span>Prompt 2</span><button class="copiar" type="button" data-copiar="#p2" hidden>Copiar</button></div><pre id="p2">Você é o &lt;nome do Organizador&gt;. Leia o CLAUDE.md, o seu arquivo e a sua caixa. Tenho um pedido: &lt;o que você quer&gt;, com prazo &lt;DD/MM&gt;. Escreva a linha na caixa do agente certo, no formato da caixa, e me diga em qual conversa continuar.</pre></div></article>
+<article class="prompt"><h3>Prompt de conferência: antes do seu ok</h3><div class="cola"><div class="cab"><span>Prompt 3</span><button class="copiar" type="button" data-copiar="#p3" hidden>Copiar</button></div><pre id="p3">Abra a entrega &lt;arquivo&gt; e compare com o pedido na caixa. Diga o que está certo, o que falta e o que não confere. Não aprove nada: a aprovação é minha.</pre></div></article>
   </div>
 </section>
-
-<section class="bloco petroleo" aria-labelledby="t-pedido">
-  <div>
-    <h2 id="t-pedido">Como um pedido anda</h2>
-    <ol class="passos">
-      <li><h3>O pedido entra</h3><p>Na caixa do agente certo, numa linha só:</p></li>
-    </ol>
-    <div class="linha-pedido">data <span>|</span> de quem <span>|</span> para quem <span>|</span> o que fazer <span>|</span> prazo <span>|</span> onde está o contexto</div>
-    <ol class="passos" start="2" style="counter-reset:n 1;margin-top:.75rem">
-      <li><h3>O agente faz</h3><p>E salva o resultado com data no nome.</p></li>
-      <li><h3>Quem pediu confere</h3><p>Antes de dizer que está pronto. Entrega relatada não é prova.</p></li>
-      <li><h3>O dono aprova</h3><p>Um ✅ por item.</p></li>
-      <li><h3>Só aí publica</h3><p>E alguém olha ao vivo se saiu certo.</p></li>
-    </ol>
-    <p class="dica" style="color:var(--graf)">Dica: sem prazo, o agente pergunta. Nunca inventa.</p>
-  </div>
-</section>
-
-<section class="bloco" aria-labelledby="t-regras">
-  <div>
-    <h2 id="t-regras">As 5 regras que eu não abro mão</h2>
-    <ol class="passos regras">
-      <li><p>Nada público sai sem a minha aprovação.</p></li>
-      <li><p>Dinheiro é decisão minha. O time só recomenda.</p></li>
-      <li><p>Senha, cartão e código de verificação nunca vão para o chat.</p></li>
-      <li><p>Se algo não é possível ou não é boa ideia, o agente diz.</p></li>
-      <li><p>Se não está escrito, não aconteceu.</p></li>
-    </ol>
-    <div class="comece">
-      <h3>Para começar hoje</h3>
-      <p>Escolha <strong>um</strong> cargo (o que mais te toma tempo), escreva a função dele em 3 linhas e as coisas que ele não pode fazer sozinho. Depois mande o primeiro pedido por escrito.</p>
-    </div>
-  </div>
-</section>
-
-<section class="bloco escuro" aria-labelledby="t-fecho">
-  <div>
-    <h2 id="t-fecho">Gostou? Esse é o time que toca a Bizzu todo dia.</h2>
-    <p class="lead">Me segue para ver o que ele faz na próxima semana.</p>
-    <a class="botao" href="https://www.instagram.com/bizzu.oficial/" rel="noopener">Seguir @bizzu.oficial →</a>
-  </div>
-</section>
-
 </main>
 
-<footer class="rodape">Bizzu Agentic Enterprise · <a href="https://www.instagram.com/bizzu.oficial/" rel="noopener">@bizzu.oficial</a></footer>
+<footer class="rodape">
+  <p>Feito por Jefferson Bizzu · <a href="https://www.instagram.com/bizzu.oficial/" rel="noopener">@bizzu.oficial</a>. Os nomes, cargos e exemplos são da minha empresa e servem de modelo.</p>
+  <p>Confira o plano do Claude que inclui o Claude Code em <a href="https://claude.com/pricing" rel="noopener">claude.com/pricing</a>.</p>
+</footer>
 
+</div>
+
+<details class="outros">
+  <summary>Material errado? ⇅</summary>
+  <div class="painel">
+    <b>Guias da Bizzu</b>
+    <ul>
+      <li class="atual"><span>TIME · Monte o seu time de IA</span><em>este</em></li>
+      <li><span>VOZ</span><em>em breve</em></li>
+      <li><span>CELULAR</span><em>em breve</em></li>
+      <li><span>LIMITE</span><em>em breve</em></li>
+    </ul>
+  </div>
+</details>
+
+<script src="../guia.js"></script>
 </body>
 </html>
