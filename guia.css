@@ -138,3 +138,43 @@ details.passo.feito{box-shadow:inset 0 0 0 2px var(--lar)}
 @media(min-width:40rem){:root{--pad:2rem}.cracha b{font-size:2.4rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.barra-topo,.progresso,.copiar,.marcar,.escritorio video{display:none}}
+
+/* ===== Identidade de cada guia (18/12) =====
+   Regra: cada guia tem cor de destaque, visual do topo e etiqueta próprios.
+   A estrutura e a marca (bizzu. com ponto laranja, grafite, off-white, Inter Tight) não mudam.
+   Para um guia novo: crie um bloco body[data-guia="<palavra>"]{...} trocando --lar, --lar-txt, --pet e --pet2,
+   ponha <span class="guia-nome"> na barra do topo e troque o visual do topo. O TIME usa as cores padrão (laranja e petróleo). */
+.marca-guia{display:flex;align-items:center;gap:.6rem;min-width:0}
+.marca i{color:#F26B21}
+.guia-nome{font-size:.72rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--graf);background:var(--lar);border-radius:.35rem;padding:.2rem .45rem;white-space:nowrap}
+
+/* LIMITE: verde-medidor + verde-escuro */
+body[data-guia="limite"]{--lar:#2FD58E;--lar-txt:#0A7A4E;--pet:#123A2F;--pet2:#1B4D3F}
+
+/* topo do LIMITE: medidor de limite animado (só CSS, sem vídeo) */
+.medidor{background:var(--graf);color:var(--off);padding:1.6rem 0 1.5rem;overflow:hidden;position:relative}
+.medidor::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 85% 0%,rgba(47,213,142,.16),transparent 70%);pointer-events:none}
+.medidor .col{position:relative}
+.med-rotulo{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:rgba(250,247,242,.62)}
+.med-linha{margin-top:1rem}
+.med-linha>span{display:flex;justify-content:space-between;align-items:center;gap:.6rem;font-size:.92rem;font-weight:700;margin-bottom:.45rem}
+.med-linha em{font-style:normal;font-size:.72rem;font-weight:800;letter-spacing:.04em;border-radius:999px;padding:.15rem .5rem;white-space:nowrap;opacity:0;animation:med-selo 9s ease-out infinite}
+.med-barra{height:.9rem;border-radius:999px;background:var(--graf2);box-shadow:inset 0 0 0 1px rgba(250,247,242,.08);overflow:hidden}
+.med-barra i{display:block;height:100%;border-radius:inherit;transform-origin:left;width:100%}
+.med-forte i{background:linear-gradient(90deg,#F2A541,#F26B21 55%,#E5484D);animation:med-forte 9s cubic-bezier(.3,.1,.3,1) infinite}
+.med-forte em{background:#E5484D;color:#fff}
+.med-certo i{background:var(--lar);transform:scaleX(.38);animation:med-certo 9s cubic-bezier(.3,.1,.3,1) infinite}
+.med-certo em{background:var(--lar);color:var(--graf)}
+.med-niveis{display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem;margin-top:1.35rem}
+.med-niveis li{list-style:none;background:var(--graf2);border-radius:.6rem;padding:.55rem .5rem .5rem;text-align:center;box-shadow:inset 0 0 0 1px rgba(250,247,242,.07)}
+.med-niveis b{display:block;font-size:.9rem;font-weight:800;letter-spacing:-.01em}
+.med-niveis small{display:block;font-size:.68rem;color:rgba(250,247,242,.6);margin-top:.1rem}
+.med-niveis .sinal{display:flex;justify-content:center;align-items:flex-end;gap:2px;height:.85rem;margin-bottom:.3rem}
+.med-niveis .sinal s{display:block;width:.28rem;border-radius:1px;background:rgba(250,247,242,.18);text-decoration:none}
+.med-niveis .sinal s:nth-child(1){height:30%}.med-niveis .sinal s:nth-child(2){height:55%}.med-niveis .sinal s:nth-child(3){height:78%}.med-niveis .sinal s:nth-child(4){height:100%}
+.med-niveis .n4 s,.med-niveis .n3 s:nth-child(-n+3),.med-niveis .n2 s:nth-child(-n+2),.med-niveis .n1 s:nth-child(1){background:var(--lar)}
+@keyframes med-forte{0%{transform:scaleX(.04)}38%{transform:scaleX(1)}92%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:.0}}
+@keyframes med-certo{0%{transform:scaleX(.02)}60%{transform:scaleX(.38)}92%{transform:scaleX(.38);opacity:1}100%{transform:scaleX(.38);opacity:0}}
+@keyframes med-selo{0%,40%{opacity:0;transform:translateY(3px)}46%,90%{opacity:1;transform:none}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.med-forte i,.med-certo i,.med-linha em{animation:none;opacity:1}.med-forte i{transform:scaleX(1)}.med-certo i{transform:scaleX(.38)}}
+@media(min-width:40rem){.medidor{padding:2.4rem 0 2.2rem}.med-linha>span{font-size:1rem}}
