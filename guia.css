@@ -178,3 +178,39 @@ body[data-guia="limite"]{--lar:#2FD58E;--lar-txt:#0A7A4E;--pet:#123A2F;--pet2:#1
 @keyframes med-selo{0%,40%{opacity:0;transform:translateY(3px)}46%,90%{opacity:1;transform:none}100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.med-forte i,.med-certo i,.med-linha em{animation:none;opacity:1}.med-forte i{transform:scaleX(1)}.med-certo i{transform:scaleX(.38)}}
 @media(min-width:40rem){.medidor{padding:2.4rem 0 2.2rem}.med-linha>span{font-size:1rem}}
+
+/* CELULAR: violeta + violeta-escuro (18/12) */
+body[data-guia="celular"]{--lar:#9B8CFF;--lar-txt:#5A42D6;--pet:#272052;--pet2:#362C6E}
+.regra{background:#F0EDFF;border-left:4px solid var(--lar);border-radius:.4rem;padding:.7rem .85rem}
+.dicas{padding:2.6rem 0 .5rem}
+.dicas .itens{margin-top:1rem}
+
+/* topo do CELULAR: janela do Espelhamento do iPhone, animada só com CSS */
+.espelho{background:var(--graf);color:var(--off);padding:1.5rem 0 1.4rem;overflow:hidden;position:relative}
+.espelho::before{content:"";position:absolute;inset:0;background:radial-gradient(55% 75% at 20% 0%,rgba(155,140,255,.2),transparent 70%);pointer-events:none}
+.esp-grade{position:relative;display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:center}
+.esp-mac{background:#2E333A;border-radius:.7rem;box-shadow:0 18px 40px rgba(0,0,0,.35),inset 0 0 0 1px rgba(250,247,242,.08);padding:0 .7rem .75rem}
+.esp-barra{display:flex;align-items:center;gap:.28rem;height:1.5rem}
+.esp-barra i{width:.42rem;height:.42rem;border-radius:50%;background:#E5484D}
+.esp-barra i:nth-child(2){background:#F2A541}.esp-barra i:nth-child(3){background:#3DBE6B}
+.esp-barra span{margin-left:.35rem;font-size:.58rem;font-weight:700;color:rgba(250,247,242,.55);white-space:nowrap}
+.esp-fone{position:relative;width:7.4rem;height:13.6rem;border-radius:1.25rem;background:linear-gradient(160deg,#3B3470,#1B1838 70%);box-shadow:0 0 0 .3rem #0E0F12;overflow:hidden;margin:0 auto}
+.esp-ilha{width:2.3rem;height:.6rem;border-radius:999px;background:#0E0F12;margin:.45rem auto 0}
+.esp-apps{display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem;padding:.85rem .6rem 0}
+.esp-apps s{display:block;aspect-ratio:1;border-radius:.38rem;background:#6E62D9;text-decoration:none}
+.esp-apps s:nth-child(3n+2){background:#F26B21}.esp-apps s:nth-child(4n+3){background:#2FD58E}.esp-apps s:nth-child(5n+4){background:#F2C94C}.esp-apps s:nth-child(7n+1){background:#4FA3F7}
+.esp-aviso{position:absolute;left:.5rem;right:.5rem;bottom:.6rem;background:var(--off);color:var(--graf);border-radius:.6rem;padding:.4rem .5rem;font-size:.62rem;line-height:1.25;display:grid;opacity:0;transform:translateY(120%);animation:esp-aviso 8s ease-out infinite}
+.esp-aviso b{font-size:.7rem}
+.esp-aviso span{color:var(--lar-txt);font-weight:700}
+.esp-cursor{position:absolute;left:0;top:0;width:.85rem;height:.85rem;border-radius:50%;background:rgba(250,247,242,.92);box-shadow:0 0 0 .25rem rgba(155,140,255,.45);animation:esp-cursor 8s cubic-bezier(.5,0,.3,1) infinite}
+.esp-chips{list-style:none;display:grid;gap:.5rem}
+.esp-chips li{display:grid;background:var(--graf2);border-radius:.65rem;padding:.5rem .7rem;box-shadow:inset 0 0 0 1px rgba(250,247,242,.07)}
+.esp-chips b{font-size:.95rem;font-weight:800;color:var(--lar)}
+.esp-chips span{font-size:.78rem;color:rgba(250,247,242,.72);line-height:1.3}
+.esp-chips .voce{background:var(--lar);box-shadow:none}
+.esp-chips .voce b{color:var(--graf)}.esp-chips .voce span{color:var(--graf);font-weight:600}
+@keyframes esp-cursor{0%{transform:translate(1.1rem,2.6rem)}14%{transform:translate(4.6rem,2.6rem)}18%{transform:translate(4.6rem,2.6rem) scale(.8)}22%{transform:translate(4.6rem,2.6rem)}38%{transform:translate(2.3rem,4.4rem)}42%{transform:translate(2.3rem,4.4rem) scale(.8)}46%{transform:translate(2.3rem,4.4rem)}60%,100%{transform:translate(3.3rem,8.4rem)}}
+@keyframes esp-aviso{0%,58%{opacity:0;transform:translateY(120%)}64%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@media(prefers-reduced-motion:reduce){.esp-cursor{animation:none;transform:translate(3.3rem,8.4rem)}.esp-aviso{animation:none;opacity:1;transform:none}}
+@media(min-width:40rem){.espelho{padding:2.2rem 0 2rem}.esp-grade{gap:2rem}.esp-fone{width:8.6rem;height:15.6rem}.esp-chips li{padding:.65rem .9rem}.esp-chips b{font-size:1.05rem}.esp-chips span{font-size:.88rem}}
+.nb{white-space:nowrap}
