@@ -1,0 +1,39 @@
+/* HOLDING: ouro-fosco + grafite-azulado (22/12) */
+body[data-guia="holding"]{--lar:#D4AF37;--lar-txt:#7A5A00;--pet:#14171C;--pet2:#1F252C}
+body[data-guia="holding"] .regra{background:#FBF3D0}
+
+/* topo da HOLDING: a principal no alto, só lê; a leitura sobe das empresas, nada desce; só CSS */
+.governo{background:var(--graf);color:var(--off);padding:1.5rem 0 1.4rem;overflow:hidden;position:relative}
+.governo::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 50% -10%,rgba(212,175,55,.22),transparent 70%);pointer-events:none}
+.governo .col{position:relative}
+.gv-janela{background:#2E333A;border-radius:.7rem;box-shadow:0 18px 40px rgba(0,0,0,.35),inset 0 0 0 1px rgba(250,247,242,.08);padding:0 .8rem .85rem}
+.gv-barra{display:flex;align-items:center;gap:.28rem;height:1.5rem}
+.gv-barra i{width:.42rem;height:.42rem;border-radius:50%;background:#E5484D}
+.gv-barra i:nth-child(2){background:#F2A541}.gv-barra i:nth-child(3){background:#3DBE6B}
+.gv-barra span{margin-left:.35rem;font-size:.58rem;font-weight:700;color:rgba(250,247,242,.55);white-space:nowrap}
+.gv-topo{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-top:.3rem;background:var(--lar);color:var(--graf);border-radius:.6rem;padding:.55rem .7rem;animation:gv-topo 8s ease-out infinite}
+.gv-topo b{font-size:1.05rem;font-weight:800;letter-spacing:-.01em}
+.gv-topo em{font-style:normal;font-size:.72rem;font-weight:800;color:var(--lar);background:var(--graf);border-radius:999px;padding:.18rem .55rem;white-space:nowrap}
+.gv-fios{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;height:2.1rem}
+.gv-fios li{position:relative}
+.gv-fios li::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:repeating-linear-gradient(180deg,rgba(212,175,55,.55) 0 4px,transparent 4px 8px)}
+.gv-fios s{position:absolute;left:50%;width:.5rem;height:.5rem;margin-left:-.25rem;border-radius:50%;background:var(--lar);text-decoration:none;top:100%;opacity:0;animation:gv-sobe 8s ease-in infinite;box-shadow:0 0 0 .2rem rgba(212,175,55,.3)}
+.gv-fios li:nth-child(2) s{animation-delay:.5s}.gv-fios li:nth-child(3) s{animation-delay:1s}.gv-fios li:nth-child(4) s{animation-delay:1.5s}
+.gv-emp{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem}
+.gv-emp li{display:grid;align-content:start;gap:.15rem;background:var(--graf2);border-radius:.5rem;padding:.5rem .45rem .55rem;box-shadow:inset 0 0 0 1px rgba(250,247,242,.07),inset 0 -3px 0 rgba(212,175,55,.5)}
+.gv-emp b{font-size:.8rem;font-weight:800;color:var(--off)}
+.gv-emp small{font-size:.62rem;line-height:1.25;color:rgba(250,247,242,.62)}
+.gv-pedido{display:flex;align-items:center;gap:.6rem;margin-top:.8rem;background:var(--off);color:var(--graf);border-radius:.6rem;padding:.5rem .65rem;font-size:.78rem;line-height:1.3;animation:gv-pedido 8s ease-out infinite}
+.gv-pedido b{display:block;font-size:.84rem}
+.gv-pedido i{font-style:normal;font-size:1.1rem;color:var(--lar-txt)}
+.gv-chips{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;margin-top:.9rem}
+.gv-chips li{display:grid;background:var(--graf2);border-radius:.65rem;padding:.5rem .55rem;box-shadow:inset 0 0 0 1px rgba(250,247,242,.07)}
+.gv-chips b{font-size:.92rem;font-weight:800;color:var(--lar)}
+.gv-chips span{font-size:.72rem;color:rgba(250,247,242,.72);line-height:1.3}
+.gv-chips .voce{background:var(--lar);box-shadow:none}
+.gv-chips .voce b,.gv-chips .voce span{color:var(--graf)}.gv-chips .voce span{font-weight:600}
+@keyframes gv-sobe{0%{top:100%;opacity:0}8%{opacity:1}55%{top:-.25rem;opacity:1}62%,100%{top:-.25rem;opacity:0}}
+@keyframes gv-topo{0%,50%{box-shadow:0 0 0 0 rgba(212,175,55,0)}60%{box-shadow:0 0 0 .35rem rgba(212,175,55,.35)}75%,100%{box-shadow:0 0 0 0 rgba(212,175,55,0)}}
+@keyframes gv-pedido{0%,60%{opacity:.18}70%,94%{opacity:1}100%{opacity:.18}}
+@media(prefers-reduced-motion:reduce){.gv-topo,.gv-pedido{animation:none}.gv-pedido{opacity:1}.gv-fios s{animation:none;opacity:1;top:35%}}
+@media(min-width:40rem){.governo{padding:2.2rem 0 2rem}.gv-janela{padding:0 1.1rem 1.1rem}.gv-emp li{padding:.7rem .7rem .75rem}.gv-emp b{font-size:.95rem}.gv-emp small{font-size:.74rem}.gv-fios{gap:.6rem;height:2.6rem}.gv-emp,.gv-fios{gap:.6rem}.gv-chips li{padding:.65rem .9rem}.gv-chips b{font-size:1.05rem}.gv-chips span{font-size:.85rem}}

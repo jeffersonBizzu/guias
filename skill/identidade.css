@@ -1,0 +1,39 @@
+/* SKILL: verde-água + verde-petróleo escuro (22/12). Contraste: --lar-txt 5,2:1 sobre branco. */
+body[data-guia="skill"]{--lar:#14B8A6;--lar-txt:#0B7A6E;--pet:#0B2826;--pet2:#12403D}
+body[data-guia="skill"] .regra{background:#E3F6F3}
+
+/* topo do SKILL: o arquivo SKILL.md sendo escrito uma vez e o Claude usando a skill, só CSS */
+.oficio{background:var(--graf);color:var(--off);padding:1.5rem 0 1.4rem;overflow:hidden;position:relative}
+.oficio::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 85% 0%,rgba(20,184,166,.2),transparent 70%),radial-gradient(50% 60% at 0% 100%,rgba(11,40,38,.9),transparent 70%);pointer-events:none}
+.oficio .col{position:relative}
+.sk-janela{background:#2E333A;border-radius:.7rem;box-shadow:0 18px 40px rgba(0,0,0,.35),inset 0 0 0 1px rgba(250,247,242,.08);padding:0 .8rem .85rem}
+.sk-barra{display:flex;align-items:center;gap:.28rem;height:1.5rem}
+.sk-barra i{width:.42rem;height:.42rem;border-radius:50%;background:#E5484D;flex:none}
+.sk-barra i:nth-child(2){background:#F2A541}.sk-barra i:nth-child(3){background:#3DBE6B}
+.sk-barra span{margin-left:.35rem;font-size:.58rem;font-weight:700;color:rgba(250,247,242,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sk-arq{background:#1F2328;border-radius:.5rem;padding:.6rem .7rem;margin-top:.3rem;font:600 .74rem/1.65 var(--mono);box-shadow:inset 0 0 0 1px rgba(250,247,242,.07)}
+.sk-arq p{margin:0;overflow-wrap:anywhere;color:#ECE7DE;opacity:0;animation:sk-linha 10s ease-out infinite}
+.sk-arq .tr{color:rgba(250,247,242,.45)}
+.sk-arq .ch{color:var(--lar)}
+.sk-arq .md{color:rgba(250,247,242,.62);font-style:normal}
+.sk-arq p:nth-child(2){animation-delay:.35s}
+.sk-arq p:nth-child(3){animation-delay:.7s}
+.sk-arq p:nth-child(4){animation-delay:1.05s}
+.sk-arq p:nth-child(5){animation-delay:1.4s}
+.sk-chat{display:grid;gap:.5rem;margin-top:.75rem}
+.sk-voce{justify-self:end;max-width:92%;background:var(--graf2);border-radius:.7rem .7rem .2rem .7rem;padding:.45rem .65rem;font-size:.8rem;line-height:1.3;box-shadow:inset 0 0 0 1px rgba(250,247,242,.08);opacity:0;animation:sk-voce 10s ease-out infinite}
+.sk-voce b{color:var(--lar)}
+.sk-usa{display:flex;align-items:center;gap:.55rem;background:var(--off);color:var(--graf);border-radius:.6rem;padding:.5rem .65rem;font-size:.78rem;line-height:1.3;opacity:0;animation:sk-usa 10s ease-out infinite}
+.sk-usa i{font-style:normal;display:grid;place-items:center;flex:none;width:1.25rem;height:1.25rem;border-radius:50%;background:var(--lar);color:var(--graf);font-size:.8rem;font-weight:800}
+.sk-usa b{display:block;font-size:.84rem}
+.sk-chips{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;margin-top:.9rem}
+.sk-chips li{display:grid;background:var(--graf2);border-radius:.65rem;padding:.5rem .55rem;box-shadow:inset 0 0 0 1px rgba(250,247,242,.07)}
+.sk-chips b{font-size:.92rem;font-weight:800;color:var(--lar)}
+.sk-chips span{font-size:.72rem;color:rgba(250,247,242,.72);line-height:1.3}
+.sk-chips .voce{background:var(--lar);box-shadow:none}
+.sk-chips .voce b,.sk-chips .voce span{color:var(--graf)}.sk-chips .voce span{font-weight:600}
+@keyframes sk-linha{0%{opacity:0;transform:translateX(-5px)}5%,90%{opacity:1;transform:none}97%,100%{opacity:0;transform:none}}
+@keyframes sk-voce{0%,34%{opacity:0;transform:translateY(5px)}40%,90%{opacity:1;transform:none}97%,100%{opacity:0;transform:none}}
+@keyframes sk-usa{0%,52%{opacity:0;transform:translateY(5px)}58%,90%{opacity:1;transform:none}97%,100%{opacity:0;transform:none}}
+@media(prefers-reduced-motion:reduce){.sk-arq p,.sk-voce,.sk-usa{animation:none;opacity:1;transform:none}}
+@media(min-width:40rem){.oficio{padding:2.2rem 0 2rem}.sk-janela{padding:0 1.1rem 1.1rem}.sk-arq{font-size:.88rem;padding:.8rem .95rem}.sk-voce,.sk-usa{font-size:.92rem}.sk-chips li{padding:.65rem .9rem}.sk-chips b{font-size:1.05rem}.sk-chips span{font-size:.85rem}}

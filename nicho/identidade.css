@@ -1,0 +1,39 @@
+/* NICHO: areia/bege + marrom-café (22/12). Só CSS, sem imagem, sem JS, sem fonte externa. */
+body[data-guia="nicho"]{--lar:#E7C9A0;--lar-txt:#7A5524;--pet:#2B2219;--pet2:#3A2D21}
+body[data-guia="nicho"] .regra{background:#FBF1E3}
+
+/* topo do NICHO: 3 agentes de um negócio (EXEMPLO), acendendo um por vez; o tipo de negócio troca */
+.salao{background:var(--graf);color:var(--off);padding:1.5rem 0 1.4rem;overflow:hidden;position:relative}
+.salao::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 15% 0%,rgba(231,201,160,.2),transparent 70%),radial-gradient(50% 70% at 95% 110%,rgba(58,45,33,.8),transparent 70%);pointer-events:none}
+.salao .col{position:relative}
+.nc-janela{background:#2E333A;border-radius:.7rem;box-shadow:0 18px 40px rgba(0,0,0,.35),inset 0 0 0 1px rgba(250,247,242,.08);padding:0 .8rem .85rem}
+.nc-barra{display:flex;align-items:center;gap:.28rem;height:1.5rem}
+.nc-barra i{width:.42rem;height:.42rem;border-radius:50%;background:#E5484D}
+.nc-barra i:nth-child(2){background:#F2A541}.nc-barra i:nth-child(3){background:#3DBE6B}
+.nc-barra span{margin-left:.35rem;font-size:.58rem;font-weight:700;color:rgba(250,247,242,.55);white-space:nowrap}
+.nc-negocio{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin:.3rem 0 .75rem}
+.nc-negocio b{display:flex;align-items:baseline;gap:.4rem;font-size:1rem;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.nc-troca{position:relative;display:inline-block;height:1.3em;min-width:5.6rem;color:var(--lar)}
+.nc-troca span{position:absolute;left:0;top:0;opacity:0;animation:nc-troca 12s ease-in-out infinite}
+.nc-troca span:nth-child(2){animation-delay:3s}.nc-troca span:nth-child(3){animation-delay:6s}.nc-troca span:nth-child(4){animation-delay:9s}
+.nc-negocio em{font-style:normal;font-size:.7rem;font-weight:800;letter-spacing:.06em;color:var(--graf);background:var(--lar);border-radius:999px;padding:.18rem .55rem;white-space:nowrap}
+.nc-agentes{list-style:none;display:grid;gap:.45rem}
+.nc-agentes li{display:grid;grid-template-columns:1.9rem 1fr auto;align-items:center;gap:.65rem;background:var(--graf2);border-radius:.6rem;padding:.55rem .65rem;box-shadow:inset 0 0 0 1px rgba(250,247,242,.07);animation:nc-acende 9s ease-out infinite}
+.nc-agentes li:nth-child(2){animation-delay:3s}.nc-agentes li:nth-child(3){animation-delay:6s}
+.nc-agentes s{display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;text-decoration:none;font-size:.95rem;font-weight:850;color:var(--graf);background:rgba(250,247,242,.18);animation:nc-bola 9s ease-out infinite}
+.nc-agentes li:nth-child(2) s{animation-delay:3s}.nc-agentes li:nth-child(3) s{animation-delay:6s}
+.nc-agentes span{display:grid;font-size:.74rem;line-height:1.25;color:rgba(250,247,242,.7)}
+.nc-agentes span b{font-size:.92rem;font-weight:800;color:var(--off);letter-spacing:-.01em}
+.nc-agentes .aprova{font-size:.68rem;font-weight:800;color:var(--graf);background:var(--off);border-radius:999px;padding:.15rem .5rem;white-space:nowrap;opacity:.28;animation:nc-aprova 9s ease-out infinite;animation-delay:3s}
+.nc-chips{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;margin-top:.9rem}
+.nc-chips li{display:grid;background:var(--graf2);border-radius:.65rem;padding:.5rem .55rem;box-shadow:inset 0 0 0 1px rgba(250,247,242,.07)}
+.nc-chips b{font-size:.92rem;font-weight:800;color:var(--lar)}
+.nc-chips span{font-size:.72rem;color:rgba(250,247,242,.72);line-height:1.3}
+.nc-chips .voce{background:var(--lar);box-shadow:none}
+.nc-chips .voce b,.nc-chips .voce span{color:var(--graf)}.nc-chips .voce span{font-weight:600}
+@keyframes nc-acende{0%{box-shadow:inset 0 0 0 1px rgba(250,247,242,.07)}4%,30%{box-shadow:inset 0 0 0 2px var(--lar)}36%,100%{box-shadow:inset 0 0 0 1px rgba(250,247,242,.07)}}
+@keyframes nc-bola{0%{background:rgba(250,247,242,.18);transform:scale(1)}4%{transform:scale(1.2)}8%,30%{background:var(--lar);transform:scale(1)}36%,100%{background:rgba(250,247,242,.18)}}
+@keyframes nc-aprova{0%,4%{opacity:.28}10%,30%{opacity:1}36%,100%{opacity:.28}}
+@keyframes nc-troca{0%{opacity:0;transform:translateY(.4em)}3%,22%{opacity:1;transform:none}25%,100%{opacity:0;transform:translateY(-.4em)}}
+@media(prefers-reduced-motion:reduce){.nc-agentes li,.nc-agentes s,.nc-agentes .aprova,.nc-troca span{animation:none}.nc-agentes s{background:var(--lar)}.nc-agentes .aprova{opacity:1}.nc-troca span{opacity:0}.nc-troca span:first-child{opacity:1}}
+@media(min-width:40rem){.salao{padding:2.2rem 0 2rem}.nc-janela{padding:0 1.1rem 1.1rem}.nc-agentes li{padding:.7rem .85rem}.nc-agentes span{font-size:.84rem}.nc-agentes span b{font-size:1rem}.nc-chips li{padding:.65rem .9rem}.nc-chips b{font-size:1.05rem}.nc-chips span{font-size:.85rem}}

@@ -1,0 +1,41 @@
+/* CEREBRO: violeta-neurônio + ameixa-noite (22/12) */
+body[data-guia="cerebro"]{--lar:#C084FC;--lar-txt:#7E22CE;--pet:#2A1440;--pet2:#3B1D5C}
+body[data-guia="cerebro"] .regra{background:#F4ECFF}
+
+/* topo do CEREBRO: o caderno CLAUDE.md, lido linha por linha antes de a IA começar; só CSS */
+.caderno{background:var(--graf);color:var(--off);padding:1.5rem 0 1.4rem;overflow:hidden;position:relative}
+.caderno::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 90% at 50% 120%,rgba(192,132,252,.22),transparent 65%),radial-gradient(50% 70% at 10% 0%,rgba(59,29,92,.75),transparent 70%);pointer-events:none}
+.caderno .col{position:relative}
+.cad-janela{background:#2E333A;border-radius:.7rem;box-shadow:0 18px 40px rgba(0,0,0,.35),inset 0 0 0 1px rgba(250,247,242,.08);padding:0 .8rem .85rem}
+.cad-barra{display:flex;align-items:center;gap:.28rem;height:1.5rem}
+.cad-barra i{width:.42rem;height:.42rem;border-radius:50%;background:#E5484D}
+.cad-barra i:nth-child(2){background:#F2A541}.cad-barra i:nth-child(3){background:#3DBE6B}
+.cad-barra span{margin-left:.35rem;font-size:.58rem;font-weight:700;color:rgba(250,247,242,.55);white-space:nowrap}
+.cad-tit{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin:.3rem 0 .7rem}
+.cad-tit b{font-size:1rem;font-weight:800;letter-spacing:-.01em}
+.cad-tit em{font-style:normal;font-size:.72rem;font-weight:800;color:var(--graf);background:var(--lar);border-radius:999px;padding:.18rem .55rem;white-space:nowrap}
+.cad-lista{list-style:none;display:grid;gap:.35rem;counter-reset:cad}
+.cad-lista li{display:flex;align-items:center;gap:.6rem;background:var(--graf2);border-radius:.5rem;padding:.42rem .6rem;font-size:.86rem;font-weight:700;color:rgba(250,247,242,.62);box-shadow:inset 0 0 0 1px rgba(250,247,242,.07);counter-increment:cad;animation:cad-linha 10s ease-out infinite}
+.cad-lista li::before{content:counter(cad);font-size:.66rem;font-weight:800;color:rgba(250,247,242,.4);width:.8rem;text-align:center}
+.cad-lista s{display:grid;place-items:center;flex:none;width:1.15rem;height:1.15rem;border-radius:50%;text-decoration:none;font-size:.7rem;color:var(--graf);background:rgba(250,247,242,.14);order:3;margin-left:auto;animation:cad-bolinha 10s ease-out infinite}
+.cad-lista s::after{content:"✓";opacity:0;animation:cad-ok 10s ease-out infinite}
+.cad-lista span{order:2}
+.cad-lista li:nth-child(2),.cad-lista li:nth-child(2) s,.cad-lista li:nth-child(2) s::after{animation-delay:.9s}
+.cad-lista li:nth-child(3),.cad-lista li:nth-child(3) s,.cad-lista li:nth-child(3) s::after{animation-delay:1.8s}
+.cad-lista li:nth-child(4),.cad-lista li:nth-child(4) s,.cad-lista li:nth-child(4) s::after{animation-delay:2.7s}
+.cad-lista li:nth-child(5),.cad-lista li:nth-child(5) s,.cad-lista li:nth-child(5) s::after{animation-delay:3.6s}
+.cad-resp{display:flex;align-items:center;gap:.6rem;margin-top:.8rem;background:var(--off);color:var(--graf);border-radius:.6rem;padding:.5rem .65rem;font-size:.78rem;line-height:1.3;animation:cad-resp 10s ease-out infinite}
+.cad-resp b{display:block;font-size:.84rem}
+.cad-resp i{font-style:normal;font-size:1.1rem}
+.cad-chips{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;margin-top:.9rem}
+.cad-chips li{display:grid;background:var(--graf2);border-radius:.65rem;padding:.5rem .55rem;box-shadow:inset 0 0 0 1px rgba(250,247,242,.07)}
+.cad-chips b{font-size:.92rem;font-weight:800;color:var(--lar)}
+.cad-chips span{font-size:.72rem;color:rgba(250,247,242,.72);line-height:1.3}
+.cad-chips .voce{background:var(--lar);box-shadow:none}
+.cad-chips .voce b,.cad-chips .voce span{color:var(--graf)}.cad-chips .voce span{font-weight:600}
+@keyframes cad-linha{0%,6%{background:var(--graf2);color:rgba(250,247,242,.62)}10%,16%{background:#4A2A70;color:var(--off)}22%,94%{background:var(--graf2);color:var(--off)}100%{background:var(--graf2);color:rgba(250,247,242,.62)}}
+@keyframes cad-bolinha{0%,8%{background:rgba(250,247,242,.14);transform:scale(1)}12%{transform:scale(1.25)}16%,94%{background:var(--lar);transform:scale(1)}100%{background:rgba(250,247,242,.14)}}
+@keyframes cad-ok{0%,12%{opacity:0}16%,94%{opacity:1}100%{opacity:0}}
+@keyframes cad-resp{0%,55%{opacity:.18}63%,94%{opacity:1}100%{opacity:.18}}
+@media(prefers-reduced-motion:reduce){.cad-lista li,.cad-lista s,.cad-lista s::after,.cad-resp{animation:none}.cad-lista li{color:var(--off)}.cad-lista s{background:var(--lar)}.cad-lista s::after{opacity:1}.cad-resp{opacity:1}}
+@media(min-width:40rem){.caderno{padding:2.2rem 0 2rem}.cad-janela{padding:0 1.1rem 1.1rem}.cad-lista li{font-size:.95rem;padding:.5rem .75rem}.cad-chips li{padding:.65rem .9rem}.cad-chips b{font-size:1.05rem}.cad-chips span{font-size:.85rem}}
