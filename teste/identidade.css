@@ -1,0 +1,42 @@
+/* TESTE: ciano-tela + petróleo-profundo (22/12) */
+body[data-guia="teste"]{--lar:#22D3EE;--lar-txt:#0A6678;--pet:#0B2A33;--pet2:#12404D}
+body[data-guia="teste"] .regra{background:#E4F8FC}
+body[data-guia="teste"] .crachas{grid-template-columns:repeat(2,1fr)}
+@media(min-width:40rem){body[data-guia="teste"] .crachas{grid-template-columns:repeat(4,1fr)}body[data-guia="teste"] .cracha b{font-size:1.9rem}}
+
+/* topo do TESTE: vários celulares virtuais, cada um com um testador que toca o app e acha um erro; o relatório junta os erros achados. Só CSS. */
+.celulas{background:var(--graf);color:var(--off);padding:1.5rem 0 1.4rem;overflow:hidden;position:relative}
+.celulas::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 15% 0%,rgba(34,211,238,.18),transparent 70%);pointer-events:none}
+.celulas .col{position:relative}
+.ce-rotulo{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:rgba(250,247,242,.62)}
+.ce-fones{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:.55rem;margin-top:.85rem}
+.ce-fones li{display:grid;justify-items:center;gap:.35rem;font-size:.66rem;font-weight:700;color:rgba(250,247,242,.7);text-align:center}
+.ce-fone{position:relative;width:100%;max-width:4.4rem;aspect-ratio:9/17;border-radius:.8rem;background:linear-gradient(160deg,#17404C,#0B2A33 75%);box-shadow:0 0 0 .2rem #0E0F12,0 10px 24px rgba(0,0,0,.35);overflow:hidden}
+.ce-fone::before{content:"";position:absolute;left:50%;top:.28rem;width:34%;height:.22rem;margin-left:-17%;border-radius:99px;background:#0E0F12}
+.ce-fone .tela{position:absolute;left:.4rem;right:.4rem;top:1rem;display:grid;gap:.3rem}
+.ce-fone .tela s{display:block;height:.38rem;border-radius:2px;background:rgba(250,247,242,.2);text-decoration:none}
+.ce-fone .tela s:nth-child(2){width:70%}.ce-fone .tela s:nth-child(3){height:1.1rem;background:rgba(34,211,238,.28)}.ce-fone .tela s:nth-child(4){width:55%}
+.ce-toque{position:absolute;left:0;top:0;width:.55rem;height:.55rem;border-radius:50%;background:rgba(250,247,242,.95);box-shadow:0 0 0 .18rem rgba(34,211,238,.5);animation:ce-toque 8s cubic-bezier(.5,0,.3,1) infinite}
+.ce-erro{position:absolute;right:.3rem;bottom:.4rem;display:grid;place-items:center;width:1.1rem;height:1.1rem;border-radius:50%;background:#E5484D;color:#fff;font-size:.7rem;font-weight:900;opacity:0;animation:ce-erro 8s ease-out infinite}
+.ce-fones li:nth-child(2) :is(.ce-toque,.ce-erro){animation-delay:.6s}
+.ce-fones li:nth-child(3) :is(.ce-toque,.ce-erro){animation-delay:1.2s}
+.ce-fones li:nth-child(4) :is(.ce-toque,.ce-erro){animation-delay:1.8s}
+.ce-rel{margin-top:1.1rem;background:#2E333A;border-radius:.7rem;box-shadow:inset 0 0 0 1px rgba(250,247,242,.08);padding:.7rem .8rem .75rem}
+.ce-rel>b{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;font-size:.9rem;font-weight:800}
+.ce-rel>b em{font-style:normal;font-size:.72rem;font-weight:800;color:var(--graf);background:var(--lar);border-radius:999px;padding:.15rem .55rem;white-space:nowrap}
+.ce-erros{list-style:none;display:grid;grid-template-columns:repeat(11,1fr);gap:.25rem;margin-top:.6rem}
+.ce-erros li{aspect-ratio:1;border-radius:.25rem;box-shadow:inset 0 0 0 2px rgba(250,247,242,.22)}
+.ce-erros li:nth-child(-n+9){animation:ce-achou 8s ease-out infinite}
+.ce-erros li:nth-child(2){animation-delay:.25s}.ce-erros li:nth-child(3){animation-delay:.5s}.ce-erros li:nth-child(4){animation-delay:.75s}.ce-erros li:nth-child(5){animation-delay:1s}.ce-erros li:nth-child(6){animation-delay:1.25s}.ce-erros li:nth-child(7){animation-delay:1.5s}.ce-erros li:nth-child(8){animation-delay:1.75s}.ce-erros li:nth-child(9){animation-delay:2s}
+.ce-rel small{display:block;margin-top:.55rem;font-size:.7rem;line-height:1.35;color:rgba(250,247,242,.68)}
+.ce-chips{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;margin-top:.9rem}
+.ce-chips li{display:grid;background:var(--graf2);border-radius:.65rem;padding:.5rem .55rem;box-shadow:inset 0 0 0 1px rgba(250,247,242,.07)}
+.ce-chips b{font-size:.92rem;font-weight:800;color:var(--lar)}
+.ce-chips span{font-size:.72rem;color:rgba(250,247,242,.72);line-height:1.3}
+.ce-chips .voce{background:var(--lar);box-shadow:none}
+.ce-chips .voce b,.ce-chips .voce span{color:var(--graf)}.ce-chips .voce span{font-weight:600}
+@keyframes ce-toque{0%{transform:translate(.6rem,1.4rem)}20%{transform:translate(1.8rem,2.3rem)}28%{transform:translate(1.8rem,2.3rem) scale(.8)}36%{transform:translate(1.8rem,2.3rem)}60%,100%{transform:translate(1.1rem,4.4rem)}}
+@keyframes ce-erro{0%,50%{opacity:0;transform:scale(.4)}58%,92%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes ce-achou{0%,12%{background:transparent}20%,92%{background:var(--lar)}100%{background:transparent}}
+@media(prefers-reduced-motion:reduce){.ce-toque,.ce-erro,.ce-erros li{animation:none}.ce-toque{transform:translate(1.1rem,4.4rem)}.ce-erro{opacity:1}.ce-erros li:nth-child(-n+9){background:var(--lar)}}
+@media(min-width:40rem){.celulas{padding:2.2rem 0 2rem}.ce-fones li{font-size:.76rem}.ce-fone{max-width:5.6rem}.ce-rel{padding:.9rem 1.1rem 1rem}.ce-rel>b{font-size:1rem}.ce-rel small{font-size:.8rem}.ce-chips li{padding:.65rem .9rem}.ce-chips b{font-size:1.05rem}.ce-chips span{font-size:.85rem}}

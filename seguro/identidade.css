@@ -1,0 +1,35 @@
+/* SEGURO: coral-alerta + vinho-escuro (22/12) */
+body[data-guia="seguro"]{--lar:#FF5A5F;--lar-txt:#C4262C;--pet:#2A1215;--pet2:#3D1B20}
+body[data-guia="seguro"] .regra{background:#FFECEC}
+
+/* topo do SEGURO: fila de aprovação. A IA prepara (rascunho), você aprova com o botão; senha, código e cartão ficam trancados. Só CSS. */
+.fila{background:var(--graf);color:var(--off);padding:1.5rem 0 1.4rem;overflow:hidden;position:relative}
+.fila::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 85% 0%,rgba(255,90,95,.2),transparent 70%);pointer-events:none}
+.fila .col{position:relative}
+.fl-janela{background:#2E333A;border-radius:.7rem;box-shadow:0 18px 40px rgba(0,0,0,.35),inset 0 0 0 1px rgba(250,247,242,.08);padding:0 .8rem .85rem}
+.fl-barra{display:flex;align-items:center;gap:.28rem;height:1.5rem}
+.fl-barra i{width:.42rem;height:.42rem;border-radius:50%;background:#E5484D}
+.fl-barra i:nth-child(2){background:#F2A541}.fl-barra i:nth-child(3){background:#3DBE6B}
+.fl-barra span{margin-left:.35rem;font-size:.58rem;font-weight:700;color:rgba(250,247,242,.55);white-space:nowrap}
+.fl-itens{list-style:none;display:grid;gap:.4rem;margin-top:.35rem}
+.fl-itens li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.5rem;background:var(--graf2);border-radius:.55rem;padding:.45rem .5rem .45rem .65rem;box-shadow:inset 0 0 0 1px rgba(250,247,242,.07)}
+.fl-itens b{font-size:.9rem;font-weight:800;letter-spacing:-.01em;line-height:1.2}
+.fl-itens small{display:block;font-size:.68rem;font-weight:600;color:rgba(250,247,242,.6);margin-top:.1rem}
+.fl-acao{position:relative;display:grid;justify-items:end;min-width:5.6rem;height:1.7rem}
+.fl-acao>*{grid-area:1/1;display:flex;align-items:center;justify-content:center;border-radius:.45rem;font-size:.72rem;font-weight:800;white-space:nowrap;padding:0 .6rem;height:1.7rem}
+.fl-btn{background:var(--lar);color:var(--graf);animation:fl-btn 9s ease-out infinite}
+.fl-ok{background:transparent;color:var(--lar);box-shadow:inset 0 0 0 2px var(--lar);opacity:0;animation:fl-ok 9s ease-out infinite}
+.fl-itens li:nth-child(2) .fl-btn,.fl-itens li:nth-child(2) .fl-ok{animation-delay:1.4s}
+.fl-itens li:nth-child(3) .fl-btn,.fl-itens li:nth-child(3) .fl-ok{animation-delay:2.8s}
+.fl-trava{background:rgba(250,247,242,.1);color:rgba(250,247,242,.85);box-shadow:inset 0 0 0 1px rgba(250,247,242,.18)}
+.fl-itens .travado{background:#3B1F23;box-shadow:inset 0 0 0 1px rgba(255,90,95,.35)}
+.fl-chips{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;margin-top:.9rem}
+.fl-chips li{display:grid;background:var(--graf2);border-radius:.65rem;padding:.5rem .55rem;box-shadow:inset 0 0 0 1px rgba(250,247,242,.07)}
+.fl-chips b{font-size:.92rem;font-weight:800;color:var(--lar)}
+.fl-chips span{font-size:.72rem;color:rgba(250,247,242,.72);line-height:1.3}
+.fl-chips .voce{background:var(--lar);box-shadow:none}
+.fl-chips .voce b,.fl-chips .voce span{color:var(--graf)}.fl-chips .voce span{font-weight:600}
+@keyframes fl-btn{0%,12%{opacity:1;transform:scale(1)}16%{transform:scale(.92)}20%,92%{opacity:0;transform:scale(1)}100%{opacity:1}}
+@keyframes fl-ok{0%,16%{opacity:0;transform:scale(.9)}22%,92%{opacity:1;transform:none}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.fl-btn,.fl-ok{animation:none}.fl-itens li:nth-child(1) .fl-btn{opacity:0}.fl-itens li:nth-child(1) .fl-ok{opacity:1}.fl-itens li:nth-child(n+2) .fl-ok{opacity:0}}
+@media(min-width:40rem){.fila{padding:2.2rem 0 2rem}.fl-janela{padding:0 1.1rem 1.1rem}.fl-itens b{font-size:1rem}.fl-itens small{font-size:.76rem}.fl-acao{min-width:7rem}.fl-acao>*{font-size:.8rem}.fl-chips li{padding:.65rem .9rem}.fl-chips b{font-size:1.05rem}.fl-chips span{font-size:.85rem}}
